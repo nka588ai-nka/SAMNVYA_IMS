@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { LeadModal } from './components/LeadModal';
 import { SolutionDetailModal } from './components/SolutionDetailModal';
+import { DiwaliWishModal } from './components/DiwaliWishModal';
 import { TechBackground, TechTheme } from './components/TechBackground';
 import { PageId, SolutionModule } from './types';
 
@@ -240,6 +241,9 @@ export function App() {
         initialType={leadModalType}
         initialSolution={leadModalSolution}
       />
+
+      {/* Celebratory Grand Diwali Wishes Card Modal (Live up to 20/11/2026) */}
+      <DiwaliWishModal />
     </div>
   );
 }
