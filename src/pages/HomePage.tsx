@@ -18,6 +18,7 @@ interface HomePageProps {
   onSelectSolutionDetail: (solution: SolutionModule) => void;
   activeCategoryId: string;
   onNavigatePage: (page: PageId) => void;
+  onOpenCorporateVideo?: () => void;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
@@ -25,6 +26,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onScrollToSection,
   onSelectSolutionDetail,
   activeCategoryId,
+  onOpenCorporateVideo,
 }) => {
   return (
     <div className="space-y-0">
@@ -32,6 +34,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       <Hero
         onOpenLeadModal={onOpenLeadModal}
         onScrollToSection={onScrollToSection}
+        onOpenCorporateVideo={onOpenCorporateVideo}
       />
 
       {/* 2. Solutions Section (7 Core Verticals & Detailed Modules) */}

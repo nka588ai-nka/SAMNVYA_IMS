@@ -2,16 +2,17 @@ import React, { useState } from 'react';
 import { 
   ArrowRight, ShieldCheck, CheckCircle2, 
   Sparkles, Layers, Database, BarChart3, 
-  RefreshCw, Cpu, BookOpen, Users, Building2
+  RefreshCw, Cpu, BookOpen, Users, Building2, Film
 } from 'lucide-react';
 import { INSTITUTIONAL_METRICS } from '../data/institutionalData';
 
 interface HeroProps {
   onOpenLeadModal: (type?: 'demo' | 'quotation' | 'consultation' | 'brochure', defaultSolution?: string) => void;
   onScrollToSection: (sectionId: string) => void;
+  onOpenCorporateVideo?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenLeadModal, onScrollToSection }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenLeadModal, onScrollToSection, onOpenCorporateVideo }) => {
   const [activeStep, setActiveStep] = useState<number>(2);
 
   const ecosystemFlow = [
@@ -127,6 +128,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenLeadModal, onScrollToSection }
                 <span>Interactive Wizard</span>
                 <ArrowRight className="w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform" />
               </button>
+
+              {onOpenCorporateVideo && (
+                <button
+                  onClick={onOpenCorporateVideo}
+                  className="px-5 py-3 rounded-full bg-[#0B2D73] hover:bg-[#103A91] text-[#FDE047] border border-[#D4AF37]/50 font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg"
+                  id="hero-watch-corporate-video-btn"
+                >
+                  <Film className="w-4 h-4" />
+                  <span>Watch Corporate Film (2:20)</span>
+                </button>
+              )}
             </div>
           </div>
 
